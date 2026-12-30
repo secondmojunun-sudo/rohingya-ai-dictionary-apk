@@ -1,0 +1,6 @@
+{
+  "name": "Rohingya AI Dictionary",
+  "description": "A trilingual English, Bangla, and Hanifi Rohingya dictionary with live AI translation and personal word saving.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

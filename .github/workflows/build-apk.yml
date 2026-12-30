@@ -1,0 +1,41 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'temurin'
+        java-version: '17'
+        cache: gradle
+
+    - name: Grant execute permission for gradlew
+      run: |
+        cd android
+        # If gradle wrapper is not present, generate it or use system gradle
+        if [ ! -f ./gradlew ]; then
+          gradle wrapper --gradle-version 8.10.2
+        fi
+        chmod +x gradlew
+
+    - name: Build Debug APK with Gradle
+      run: |
+        cd android
+        ./gradlew assembleDebug --stacktrace
+
+    - name: Upload Debug APK Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: app-debug-apk
+        path: android/app/build/outputs/apk/debug/app-debug.apk
